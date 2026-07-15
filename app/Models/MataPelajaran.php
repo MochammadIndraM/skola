@@ -34,4 +34,22 @@ class MataPelajaran extends Model
     {
         return $this->hasMany(Nilai::class, 'mapel_id');
     }
+
+    // ─── Accessors ─────────────────────────────────
+
+    /**
+     * Accessor for nama_mapel (alias for nama).
+     */
+    public function getNamaMapelAttribute(): string
+    {
+        return $this->nama;
+    }
+
+    /**
+     * Accessor for kode_mapel (alias for kode).
+     */
+    public function getKodeMapelAttribute(): string
+    {
+        return $this->kode;
+    }
 }

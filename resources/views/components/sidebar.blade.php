@@ -116,8 +116,8 @@
         {{-- AKADEMIK --}}
         <div class="mb-1 mt-6 px-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">AKADEMIK</div>
 
-        <a href="#"
-            class="nav-link group relative flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium text-slate-400 transition-all duration-200 hover:bg-white/[0.08] hover:text-white"
+        <a href="{{ route('akademik.jadwal') }}"
+            class="nav-link group relative flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-white/[0.08] {{ request()->routeIs('akademik.jadwal') ? 'active bg-white/[0.12] text-white' : 'text-slate-400 hover:text-white' }}"
             id="nav-jadwal">
             <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -129,15 +129,27 @@
             <span>Jadwal Pelajaran</span>
         </a>
 
-        @if (!auth()->user()->isSiswa())
-            <a href="#"
-                class="nav-link group relative flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium text-slate-400 transition-all duration-200 hover:bg-white/[0.08] hover:text-white"
+        @if (auth()->user()->isSiswa())
+            <a href="{{ route('absensi.rekap') }}"
+                class="nav-link group relative flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-white/[0.08] {{ request()->routeIs('absensi.rekap') ? 'active bg-white/[0.12] text-white' : 'text-slate-400 hover:text-white' }}"
+                id="nav-rekap-absensi">
+                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                </svg>
+                <span>Rekap Absensi</span>
+            </a>
+        @else
+            <a href="{{ route('absensi.index') }}"
+                class="nav-link group relative flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-white/[0.08] {{ request()->routeIs('absensi.*') ? 'active bg-white/[0.12] text-white' : 'text-slate-400 hover:text-white' }}"
                 id="nav-absensi">
                 <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
-                    <path d="m9 15 2 2 4-4" />
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <path d="m9 15 2 2 4-4"/>
                 </svg>
                 <span>Absensi</span>
             </a>

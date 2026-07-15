@@ -251,5 +251,11 @@ class DatabaseSeeder extends Seeder
                 }
             }
         }
+
+        // ─── 9. ABSENSI SAMPLE DATA ───────────────────
+
+        $this->call([
+            AbsensiSeeder::class,
+        ]);
     }
 }

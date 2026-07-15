@@ -55,6 +55,14 @@ class Kelas extends Model
     // ─── Accessors ─────────────────────────────────
 
     /**
+     * Accessor for nama_kelas (alias for nama).
+     */
+    public function getNamaKelasAttribute(): string
+    {
+        return $this->nama;
+    }
+
+    /**
      * Full display name: "X-A (2025/2026)"
      */
     public function getFullNameAttribute(): string

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AbsensiController;
+use App\Http\Controllers\AkademikController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KelasController;
 use App\Http\Controllers\MataPelajaranController;
@@ -59,6 +61,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/{mapel}/edit', [MataPelajaranController::class, 'edit'])->name('mapel.edit');
         Route::put('/{mapel}', [MataPelajaranController::class, 'update'])->name('mapel.update');
         Route::delete('/{mapel}', [MataPelajaranController::class, 'destroy'])->name('mapel.destroy');
+    });
+
+    // Akademik - Student Features
+    Route::prefix('akademik')->group(function () {
+        Route::get('/jadwal', [AkademikController::class, 'jadwal'])->name('akademik.jadwal');
+    });
+
+    // Absensi
+    Route::prefix('absensi')->group(function () {
+        Route::get('/', [AbsensiController::class, 'index'])->name('absensi.index');
+        Route::get('/input', [AbsensiController::class, 'create'])->name('absensi.create');
+        Route::post('/input', [AbsensiController::class, 'store'])->name('absensi.store');
+        Route::get('/rekap', [AbsensiController::class, 'rekap'])->name('absensi.rekap');
     });
 });
 

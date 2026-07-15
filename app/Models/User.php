@@ -125,6 +125,14 @@ class User extends Authenticatable
         return $this->hasMany(Nilai::class, 'siswa_id');
     }
 
+    /**
+     * Absensi records for this siswa.
+     */
+    public function absensi()
+    {
+        return $this->hasMany(Absensi::class, 'siswa_id');
+    }
+
     // ─── Scopes ────────────────────────────────────
 
     public function scopeRole($query, $role)
